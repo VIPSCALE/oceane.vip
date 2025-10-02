@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Océane — Live VIP</title>
+  <style>
+    body {
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:radial-gradient(circle at 20% 20%, #db2777, #6a00ff 70%);
+      font-family: Arial, sans-serif;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    h1 {
+      font-size:58px;
+      margin:10px 0;
+      background:linear-gradient(90deg, #fff, #f0abfc, #db2777, #fff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow:0 0 25px rgba(219,39,119,0.6);
+    }
+
+    p {
+      font-size:20px;
+      max-width:700px;
+      margin:0 auto 25px;
+      line-height:1.5;
+      color:#fdfbff;
+      text-shadow:0 0 14px rgba(106,0,255,0.4);
+    }
+
+    /* Zone image */
+    .hero {
+      margin:25px 0;
+      position:relative;
+      display:flex;
+      justify-content:center;
+    }
+    .hero img {
+      width:480px;
+      max-width:90vw;
+      border-radius:25px;
+      border:3px solid rgba(255,255,255,0.25);
+      box-shadow:0 0 50px rgba(219,39,119,0.6),
+                 0 0 100px rgba(106,0,255,0.5);
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hero img:hover {
+      transform:scale(1.05);
+      box-shadow:0 0 70px rgba(219,39,119,0.8),
+                 0 0 130px rgba(106,0,255,0.8);
+    }
+
+    /* Badge promo */
+    .badge {
+      position:absolute;
+      top:15px;
+      right:15px;
+      background:linear-gradient(135deg, #db2777, #6a00ff);
+      padding:10px 18px;
+      border-radius:30px;
+      font-size:18px;
+      font-weight:bold;
+      box-shadow:0 0 20px rgba(219,39,119,0.7);
+      animation:pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% {transform:scale(1);}
+      50% {transform:scale(1.1);}
+      100% {transform:scale(1);}
+    }
+
+    /* Bouton */
+    a {
+      display:inline-block;
+      margin-top:30px;
+      padding:20px 40px;
+      border-radius:50px;
+      background:linear-gradient(135deg, #6a00ff, #db2777);
+      color:white;
+      font-weight:bold;
+      font-size:24px;
+      text-decoration:none;
+      letter-spacing:1px;
+      box-shadow:0 0 35px rgba(124,58,237,0.8), 0 0 80px rgba(219,39,119,0.6);
+      transition:transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    a:hover {
+      transform:scale(1.12);
+      box-shadow:0 0 45px rgba(124,58,237,1), 0 0 100px rgba(219,39,119,0.9);
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Océane 💋🔥</h1>
+  <p>Je suis Océane, ta nudeuse préférée 😈💜 avec le meilleur VIP.<br>
+     Et ce soir, profite de <strong>mon Live unique pour seulement 1€ !</strong></p>
+
+  <div class="hero">
+    <img src="1.png" alt="Océane VIP">
+    <div class="badge">LIVE 1€ SEULEMENT 💎</div>
+  </div>
+
+  <a href="page2.html">✨ Accéder au Live ✨</a>
+</body>
+</html>

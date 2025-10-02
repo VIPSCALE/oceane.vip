@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Liste d’attente — Océane</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Fallback ultime si JS est bloqué (un peu plus de 10 min) -->
+  <meta http-equiv="refresh" content="620;url=https://t.me/oceaneorts">
+  <style>
+    :root{
+      --violet:#6a00ff;
+      --rose:#db2777;
+      --clair:#fff;
+      --voile:rgba(255,255,255,.08);
+      --ligne:rgba(255,255,255,.15);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      color:#fff;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      text-align:center;
+      background:
+        radial-gradient(1200px 800px at 15% 20%, rgba(219,39,119,.25), transparent 60%),
+        radial-gradient(1000px 700px at 85% 30%, rgba(106,0,255,.25), transparent 60%),
+        linear-gradient(180deg, #1a0b2f, #0e0a18 60%, #0a0612);
+    }
+    .card{
+      width:min(720px, 92vw);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid var(--ligne);
+      border-radius:28px;
+      padding:28px 22px 30px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.55),
+                  0 0 30px rgba(106,0,255,.35),
+                  0 0 60px rgba(219,39,119,.25);
+      backdrop-filter: blur(8px);
+    }
+    h1{
+      margin:6px 0 8px;
+      font-size: clamp(28px, 5vw, 56px);
+      font-weight:900;
+      line-height:1.05;
+      background:linear-gradient(90deg, #fff, #e9d5ff 35%, #f0abfc 60%, #fff);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow:0 6px 26px rgba(124,58,237,.35);
+    }
+    .lead{
+      margin:0 0 20px;
+      font-size: clamp(16px, 2.2vw, 20px);
+      color:#f7f3ff;
+      opacity:.95;
+    }
+
+    /* Compte à rebours */
+    .timer{
+      display:flex; gap:12px; justify-content:center; align-items:center;
+      margin:14px 0 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timebox{
+      min-width:92px;
+      padding:12px 16px;
+      border-radius:16px;
+      background: rgba(124,58,237,.18);
+      border:1px solid var(--ligne);
+      box-shadow: inset 0 0 18px rgba(0,0,0,.35);
+    }
+    .timebox .num{font-size:34px; font-weight:800; line-height:1}
+    .timebox .lab{font-size:12px; opacity:.85; letter-spacing:.5px}
+
+    /* Barre de progression */
+    .progress{
+      position:relative; height:10px; width:100%; max-width:520px; margin:16px auto 6px;
+      background:rgba(255,255,255,.12); border-radius:999px; overflow:hidden;
+      border:1px solid var(--ligne);
+    }
+    .progress > span{
+      display:block; height:100%; width:0%;
+      background:linear-gradient(90deg, var(--violet), var(--rose));
+      transition: width .25s linear;
+    }
+    .eta{font-size:12px; color:#e9e3ff; opacity:.9}
+
+    /* Boutons */
+    .row{display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:14px 22px; border-radius:999px; text-decoration:none; color:#fff; font-weight:800;
+      border:1px solid var(--ligne);
+      background:linear-gradient(135deg, var(--violet), var(--rose));
+      box-shadow: 0 0 24px rgba(124,58,237,.55), 0 0 64px rgba(219,39,119,.35);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn:hover{ transform: translateY(-2px) scale(1.02); filter:brightness(1.06) }
+    .ghost{
+      background:rgba(255,255,255,.06);
+    }
+
+    .badge{
+      display:inline-block;
+      margin-bottom:10px;
+      padding:6px 12px; border-radius:999px;
+      background:linear-gradient(135deg, var(--rose), var(--violet));
+      border:1px solid var(--ligne);
+      font-size:12px; font-weight:800; letter-spacing:.6px;
+      box-shadow:0 0 18px rgba(219,39,119,.5);
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .btn{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-label="Liste d’attente">
+    <div class="badge">File prioritaire</div>
+    <h1>Merci ✨ Vous êtes sur la liste d’attente</h1>
+    <p class="lead">Votre accès privé arrive… <br>Restez sur la page : le transfert vers Telegram se fera automatiquement.</p>
+
+    <div class="timer" aria-live="polite">
+      <div class="timebox">
+        <div class="num" id="min">10</div>
+        <div class="lab">minutes</div>
+      </div>
+      <div class="timebox">
+        <div class="num" id="sec">00</div>
+        <div class="lab">secondes</div>
+      </div>
+    </div>
+
+    <div class="progress" aria-hidden="true">
+      <span id="bar"></span>
+    </div>
+    <div class="eta" id="eta">Redirection automatique dans 10:00…</div>
+
+    <div class="row">
+      <a class="btn" href="https://t.me/oceaneorts" rel="noopener noreferrer">🚀 Aller sur Telegram maintenant</a>
+      <a class="btn ghost" href="2.html">⟵ Revenir</a>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      // Durée 10 minutes = 600 secondes
+      const TOTAL = 600;
+      let remaining = TOTAL;
+
+      const minEl = document.getElementById('min');
+      const secEl = document.getElementById('sec');
+      const barEl = document.getElementById('bar');
+      const etaEl = document.getElementById('eta');
+
+      function fmt(n){ return n<10 ? '0'+n : ''+n; }
+
+      function tick(){
+        remaining = Math.max(remaining-1, 0);
+        const m = Math.floor(remaining/60);
+        const s = remaining % 60;
+
+        minEl.textContent = fmt(m);
+        secEl.textContent = fmt(s);
+        etaEl.textContent = `Redirection automatique dans ${fmt(m)}:${fmt(s)}…`;
+
+        const progress = ((TOTAL - remaining) / TOTAL) * 100;
+        barEl.style.width = progress + '%';
+
+        if(remaining <= 0){
+          clearInterval(timer);
+          window.location.href = 'https://t.me/oceaneorts';
+        }
+      }
+
+      // Init affichage et lancer le compte à rebours
+      minEl.textContent = '10';
+      secEl.textContent = '00';
+      barEl.style.width = '0%';
+      etaEl.textContent = 'Redirection automatique dans 10:00…';
+
+      const timer = setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
